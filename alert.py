@@ -1,6 +1,7 @@
 import smtplib
 from email.mime.text import MIMEText
 
+
 def send_email_alert(sender_email, sender_password, receiver_email, detections):
     try:
         body = "DeepSight detected:\n" + "\n".join(
