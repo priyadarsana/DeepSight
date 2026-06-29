@@ -105,15 +105,15 @@ DeepSight currently supports:
 
 ---
 
-## 📜 License
+## ## 📜 License
 
 DeepSight is built on top of Ultralytics YOLO. Please review the original Ultralytics license before using this project commercially.
 
----
-
 ## 📞 Contact
 
-For project questions, GitHub issues, or improvements, use the repository issue tracker.
+For project questions, GitHub issues, or improvements, please use the repository issue tracker.
+
+
 
 ---
 
