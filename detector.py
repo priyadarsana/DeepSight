@@ -1,12 +1,15 @@
 import cv2
+
 from ultralytics import YOLO
 
 model = None
+
 
 def load_model(model_name="yolo11n.pt"):
     global model
     model = YOLO(model_name)
     return model
+
 
 def detect_image(image, model_name="yolo11n.pt", conf=0.25):
     global model
@@ -25,6 +28,7 @@ def detect_image(image, model_name="yolo11n.pt", conf=0.25):
         detections.append({"label": label, "confidence": round(confidence, 2)})
 
     return annotated_rgb, detections
+
 
 def detect_video(video_path, model_name="yolo11n.pt", conf=0.25):
     global model
