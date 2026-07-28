@@ -85,12 +85,12 @@ DeepSight currently supports:
 
 ## 🧩 Project Modules
 
-| File | Purpose |
-|---|---|
-| `app.py` | Streamlit dashboard and UI |
-| `detector.py` | YOLO inference for images and videos |
-| `analytics.py` | Charts and detection summaries |
-| `alert.py` | Email alert support |
+| File           | Purpose                              |
+| -------------- | ------------------------------------ |
+| `app.py`       | Streamlit dashboard and UI           |
+| `detector.py`  | YOLO inference for images and videos |
+| `analytics.py` | Charts and detection summaries       |
+| `alert.py`     | Email alert support                  |
 
 ---
 
@@ -112,8 +112,6 @@ DeepSight is built on top of Ultralytics YOLO. Please review the original Ultral
 ## 📞 Contact
 
 For project questions, GitHub issues, or improvements, please use the repository issue tracker.
-
-
 
 ---
 

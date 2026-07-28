@@ -1,12 +1,11 @@
-import streamlit as st
-import numpy as np
-from PIL import Image
-import io
 import tempfile
-from collections import Counter
-from streamlit_webrtc import webrtc_streamer, VideoProcessorBase
+
 import av
-import cv2
+import numpy as np
+import streamlit as st
+from PIL import Image
+from streamlit_webrtc import VideoProcessorBase, webrtc_streamer
+
 from ultralytics import YOLO
 
 st.set_page_config(page_title="DeepSight", page_icon="🔍", layout="wide")
@@ -20,6 +19,7 @@ conf_threshold = st.sidebar.slider("Confidence Threshold", 0.1, 0.9, 0.25, 0.05)
 
 tab1, tab2, tab3, tab4 = st.tabs(["Image Detection", "Video Detection", "Analytics", "Live Detection"])
 
+
 class LiveYOLOProcessor(VideoProcessorBase):
     def __init__(self):
         self.model = YOLO("yolo11n.pt")
@@ -29,6 +29,7 @@ class LiveYOLOProcessor(VideoProcessorBase):
         results = self.model(img, conf=0.25)
         annotated = results[0].plot()
         return av.VideoFrame.from_ndarray(annotated, format="bgr24")
+
 
 with tab1:
     st.subheader("Upload Image")
@@ -40,6 +41,7 @@ with tab1:
 
         if st.button("Run Detection"):
             from detector import detect_image
+
             annotated, detections = detect_image(image_np, model_choice, conf_threshold)
             st.session_state["annotated"] = annotated
             st.session_state["detections"] = detections
@@ -53,6 +55,7 @@ with tab2:
 
     if video_file is not None and st.button("Process Video"):
         from detector import detect_video
+
         tfile = tempfile.NamedTemporaryFile(delete=False, suffix=".mp4")
         tfile.write(video_file.read())
         frames, detections = detect_video(tfile.name, model_choice, conf_threshold)
@@ -71,8 +74,7 @@ with tab3:
     st.subheader("Analytics")
     detections_to_analyze = st.session_state.get("video_detections", st.session_state.get("detections", []))
     if detections_to_analyze:
-        from analytics import plot_object_counts, plot_confidence_dist
-        import pandas as pd
+        from analytics import plot_confidence_dist, plot_object_counts
 
         fig1 = plot_object_counts(detections_to_analyze)
         if fig1:
